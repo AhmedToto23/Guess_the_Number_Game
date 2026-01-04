@@ -51,9 +51,6 @@ Guess_the_Number/
 1️⃣ Clone the repository
 
 
-git clone https://github.com/your-username/guess-the-number.git
-cd guess-the-number
-
 
 2️⃣ Install dependencies
 

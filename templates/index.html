@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess the Number</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🎯 Guess the Number</h1>
+
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+
+    {% if hint %}
+        <div class="hint">{{ hint }}</div>
+    {% endif %}
+
+    {% if not game_active %}
+        <form method="post">
+            <h3>Select Difficulty</h3>
+            <button name="difficulty" value="easy">Easy</button>
+            <button name="difficulty" value="medium">Medium</button>
+            <button name="difficulty" value="hard">Hard</button>
+        </form>
+    {% else %}
+        <p>Attempts left: <strong>{{ attempts }}</strong></p>
+        <form method="post">
+            <input type="number" name="guess" placeholder="Enter your guess" required>
+            <button type="submit">Guess</button>
+        </form>
+    {% endif %}
+</div>
+
+</body>
+</html>
